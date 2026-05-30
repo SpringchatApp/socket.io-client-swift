@@ -563,7 +563,14 @@ open class SocketEngine: NSObject, WebSocketDelegate, URLSessionDelegate,
         polling = true
         probing = false
         invalidated = false
-        session = Foundation.URLSession(configuration: .default, delegate: sessionDelegate, delegateQueue: queue)
+        // SpringchatCore fork: ephemeral configuration with nil shared stores so the
+        // Socket.IO HTTP polling layer cannot touch the host app's cookie/credential/
+        // cache state. See fork rationale.
+        let cfg = URLSessionConfiguration.ephemeral
+        cfg.httpCookieStorage = nil
+        cfg.urlCredentialStorage = nil
+        cfg.urlCache = nil
+        session = Foundation.URLSession(configuration: cfg, delegate: sessionDelegate, delegateQueue: queue)
         sid = ""
         waitingForPoll = false
         waitingForPost = false

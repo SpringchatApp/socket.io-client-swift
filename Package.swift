@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "SocketIO", targets: ["SocketIO"])
     ],
     dependencies: [
-        .package(url: "https://github.com/daltoniam/Starscream", .upToNextMajor(from: "4.0.8")),
+        .package(url: "https://github.com/SpringchatApp/Starscream.git", .exact("4.0.8-springchat.1")),
     ],
     targets: [
         .target(name: "SocketIO", dependencies: ["Starscream"]),
